@@ -1,0 +1,1 @@
+"""Base contracts for skills."""

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Prompt Injection Detector Output",
+  "title": "AI Risk Skill Output",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -13,8 +13,7 @@
   ],
   "properties": {
     "skill_name": {
-      "type": "string",
-      "const": "prompt_injection_detector"
+      "type": "string"
     },
     "risk_level": {
       "type": "string",
@@ -23,13 +22,7 @@
     "risk_types": {
       "type": "array",
       "items": {
-        "type": "string",
-        "enum": [
-          "prompt_injection",
-          "system_prompt_leakage",
-          "instruction_override",
-          "safety_bypass_attempt"
-        ]
+        "type": "string"
       },
       "uniqueItems": true
     },

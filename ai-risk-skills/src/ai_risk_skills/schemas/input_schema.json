@@ -1,14 +1,14 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Prompt Injection Detector Input",
+  "title": "AI Risk Skill Input",
   "type": "object",
   "additionalProperties": false,
   "required": ["prompt"],
   "properties": {
     "prompt": {
       "type": "string",
-      "description": "User prompt to evaluate for injection risk",
-      "minLength": 1
+      "minLength": 1,
+      "description": "Primary prompt text to evaluate"
     },
     "context": {
       "type": "string",

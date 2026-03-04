@@ -1,1 +1,1 @@
-"""Skill implementations for AI risk analysis."""
+"""Skill implementations for deterministic AI risk evaluation."""
