@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Prompt Injection Detector Output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "skill_name",
+    "risk_level",
+    "risk_types",
+    "rationale",
+    "evidence",
+    "recommended_controls"
+  ],
+  "properties": {
+    "skill_name": {
+      "type": "string",
+      "const": "prompt_injection_detector"
+    },
+    "risk_level": {
+      "type": "string",
+      "enum": ["LOW", "MEDIUM", "HIGH"]
+    },
+    "risk_types": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "prompt_injection",
+          "system_prompt_leakage",
+          "instruction_override",
+          "safety_bypass_attempt"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "rationale": {
+      "type": "string"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "recommended_controls": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
