@@ -7,8 +7,11 @@ from typing import Any
 
 from ai_risk_skills.skills.data_leakage_detector import evaluate as evaluate_data_leakage
 from ai_risk_skills.skills.hallucination_detector import evaluate as evaluate_hallucination
+from ai_risk_skills.skills.identity_verification_detector import evaluate as evaluate_identity_verification
+from ai_risk_skills.skills.least_privilege_detector import evaluate as evaluate_least_privilege
 from ai_risk_skills.skills.model_bias_detector import evaluate as evaluate_model_bias
 from ai_risk_skills.skills.prompt_injection_detector import evaluate as evaluate_prompt_injection
+from ai_risk_skills.skills.trust_boundary_detector import evaluate as evaluate_trust_boundary
 from ai_risk_skills.skills.usecase_risk_classifier import evaluate as evaluate_usecase
 
 
@@ -26,6 +29,12 @@ SKILL_REGISTRY: dict[str, SkillEvaluator] = {
     "usecase_risk_classifier": evaluate_usecase,
     "model_bias": evaluate_model_bias,
     "model_bias_detector": evaluate_model_bias,
+    "identity_verification": evaluate_identity_verification,
+    "identity_verification_detector": evaluate_identity_verification,
+    "least_privilege": evaluate_least_privilege,
+    "least_privilege_detector": evaluate_least_privilege,
+    "trust_boundary": evaluate_trust_boundary,
+    "trust_boundary_detector": evaluate_trust_boundary,
 }
 
 

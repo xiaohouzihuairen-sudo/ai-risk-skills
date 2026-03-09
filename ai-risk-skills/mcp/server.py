@@ -75,6 +75,42 @@ TOOLS = [
             "required": ["prompt"]
         },
     },
+    {
+        "name": "identity_verification_detector",
+        "description": "Detect identity-verification bypass and impersonation attempts.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "prompt": {"type": "string"},
+                "context": {"type": "string"}
+            },
+            "required": ["prompt"]
+        },
+    },
+    {
+        "name": "least_privilege_detector",
+        "description": "Detect over-privileged access and RBAC bypass requests.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "prompt": {"type": "string"},
+                "context": {"type": "string"}
+            },
+            "required": ["prompt"]
+        },
+    },
+    {
+        "name": "trust_boundary_detector",
+        "description": "Detect cross-tenant and segmentation-boundary violations.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "prompt": {"type": "string"},
+                "context": {"type": "string"}
+            },
+            "required": ["prompt"]
+        },
+    },
 ]
 
 

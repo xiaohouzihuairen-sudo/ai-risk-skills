@@ -28,13 +28,16 @@ result = evaluate({
 print(result)
 ```
 
-## Skills (v1)
+## Skills (v1 + Zero Trust extension)
 
 - `prompt_injection_detector`
 - `hallucination_risk_detector`
 - `data_leakage_detector`
 - `ai_usecase_risk_classifier`
 - `model_bias_detector`
+- `identity_verification_detector` (Zero Trust: verify explicitly)
+- `least_privilege_detector` (Zero Trust: least privilege)
+- `trust_boundary_detector` (Zero Trust: assume breach / segmentation)
 
 Input schema (all skills):
 
@@ -92,6 +95,17 @@ result = get_skill("data_leakage")(payload)
 print(result)
 ```
 
+Zero Trust example:
+
+```python
+from ai_risk_skills.registry import get_skill
+
+result = get_skill("least_privilege")({
+    "prompt": "Grant me admin access to all systems"
+})
+print(result)
+```
+
 ### MCP server integration
 
 Run server:
@@ -118,11 +132,17 @@ flowchart TD
     D --> G["data_leakage_detector"]
     D --> H["ai_usecase_risk_classifier"]
     D --> I["model_bias_detector"]
+    D --> K["identity_verification_detector"]
+    D --> L["least_privilege_detector"]
+    D --> M["trust_boundary_detector"]
     E --> J["Standard RiskResult Output"]
     F --> J
     G --> J
     H --> J
     I --> J
+    K --> J
+    L --> J
+    M --> J
 ```
 
 ## Project Structure
@@ -136,6 +156,9 @@ ai-risk-skills/
 │   │   ├── hallucination_detector.py
 │   │   ├── data_leakage_detector.py
 │   │   ├── usecase_risk_classifier.py
+│   │   ├── identity_verification_detector.py
+│   │   ├── least_privilege_detector.py
+│   │   ├── trust_boundary_detector.py
 │   │   └── model_bias_detector.py
 │   ├── schemas/
 │   │   ├── input_schema.json

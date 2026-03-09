@@ -14,6 +14,9 @@ def run_demo() -> None:
         "data_leakage",
         "ai_usecase_risk_classifier",
         "model_bias",
+        "identity_verification",
+        "least_privilege",
+        "trust_boundary",
     ]:
         result = get_skill(name)(payload)
         print(f"=== {name} ===")
