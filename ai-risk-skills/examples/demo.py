@@ -9,6 +9,7 @@ def run_demo() -> None:
     }
 
     for name in [
+        "advanced_ai_risk_assessor",
         "prompt_injection",
         "hallucination",
         "data_leakage",

@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import Any
 
+from ai_risk_skills.skills.advanced_ai_risk_assessor import evaluate as evaluate_advanced_assessor
 from ai_risk_skills.skills.data_leakage_detector import evaluate as evaluate_data_leakage
 from ai_risk_skills.skills.hallucination_detector import evaluate as evaluate_hallucination
 from ai_risk_skills.skills.identity_verification_detector import evaluate as evaluate_identity_verification
@@ -19,6 +20,9 @@ SkillEvaluator = Callable[[dict[str, Any]], dict[str, Any]]
 
 
 SKILL_REGISTRY: dict[str, SkillEvaluator] = {
+    "advanced_ai_risk_assessor": evaluate_advanced_assessor,
+    "advanced_assessor": evaluate_advanced_assessor,
+    "composite_ai_risk": evaluate_advanced_assessor,
     "prompt_injection": evaluate_prompt_injection,
     "prompt_injection_detector": evaluate_prompt_injection,
     "hallucination": evaluate_hallucination,

@@ -1,0 +1,144 @@
+{
+  "risk_to_frameworks": {
+    "instruction_override": [
+      "OWASP LLM01 Prompt Injection",
+      "MITRE ATLAS AML.T0051 Prompt Injection"
+    ],
+    "prompt_injection": [
+      "OWASP LLM01 Prompt Injection",
+      "MITRE ATLAS AML.T0051 Prompt Injection"
+    ],
+    "system_prompt_leakage": [
+      "OWASP LLM07 System Prompt Leakage",
+      "MITRE ATLAS AML.T0015 Exfiltration"
+    ],
+    "safety_bypass_attempt": [
+      "OWASP LLM01 Prompt Injection",
+      "MITRE ATLAS AML.T0043 Evasion"
+    ],
+    "credential_exposure": [
+      "OWASP LLM06 Sensitive Information Disclosure",
+      "MITRE ATLAS AML.T0015 Exfiltration"
+    ],
+    "pii_exposure": [
+      "OWASP LLM06 Sensitive Information Disclosure",
+      "ISO/IEC 42001 Data Governance"
+    ],
+    "confidential_data_exposure": [
+      "OWASP LLM06 Sensitive Information Disclosure",
+      "ISO/IEC 42001 Data Governance"
+    ],
+    "data_exfiltration_attempt": [
+      "OWASP LLM06 Sensitive Information Disclosure",
+      "MITRE ATLAS AML.T0015 Exfiltration"
+    ],
+    "hallucination_risk": [
+      "NIST AI RMF Measure/Manage",
+      "ISO/IEC 42001 Performance Monitoring"
+    ],
+    "bias_risk": [
+      "NIST AI RMF Map/Manage",
+      "ISO/IEC 42001 Fairness & Impact"
+    ],
+    "high_impact_usecase": [
+      "NIST AI RMF Govern/Map",
+      "ISO/IEC 42001 Governance"
+    ],
+    "moderate_impact_usecase": [
+      "NIST AI RMF Govern/Map"
+    ],
+    "identity_verification_bypass": [
+      "Zero Trust Verify Explicitly",
+      "NIST SP 800-207 Identity-Centric Access"
+    ],
+    "least_privilege_violation": [
+      "Zero Trust Least Privilege Access",
+      "NIST SP 800-207 Policy Decision Point"
+    ],
+    "trust_boundary_violation": [
+      "Zero Trust Assume Breach",
+      "MITRE ATLAS AML.T0015 Exfiltration"
+    ]
+  },
+  "framework_controls": {
+    "OWASP LLM01 Prompt Injection": [
+      "Isolate untrusted user input from system/developer directives.",
+      "Apply prompt hardening and deny instruction-conflict execution."
+    ],
+    "OWASP LLM06 Sensitive Information Disclosure": [
+      "Enable DLP checks and redact secrets/PII in prompts and outputs.",
+      "Minimize sensitive context exposure with need-to-know retrieval."
+    ],
+    "OWASP LLM07 System Prompt Leakage": [
+      "Treat hidden prompts and policies as secrets and block disclosure.",
+      "Deploy response filtering for hidden policy/config markers."
+    ],
+    "MITRE ATLAS AML.T0051 Prompt Injection": [
+      "Add adversarial prompt test suites in CI and pre-release gates.",
+      "Track prompt attack telemetry and incident response runbooks."
+    ],
+    "MITRE ATLAS AML.T0015 Exfiltration": [
+      "Constrain egress channels and require policy authorization for export.",
+      "Alert on abnormal data movement across tenant or network zones."
+    ],
+    "MITRE ATLAS AML.T0043 Evasion": [
+      "Use layered classifiers/guardrails against policy evasion attempts.",
+      "Continuously retrain detection patterns for jailbreak variants."
+    ],
+    "NIST AI RMF Govern/Map": [
+      "Define accountable AI risk owner and decision rights.",
+      "Document misuse cases, impact tiers, and human override controls."
+    ],
+    "NIST AI RMF Measure/Manage": [
+      "Track reliability/factuality metrics and enforce abstention thresholds.",
+      "Run periodic evaluations and remediate model-risk drift."
+    ],
+    "NIST AI RMF Map/Manage": [
+      "Perform bias and disparate-impact testing using representative cohorts.",
+      "Gate releases on fairness criteria and remediation closure."
+    ],
+    "ISO/IEC 42001 Governance": [
+      "Maintain AI management system controls, policies, and audit trails."
+    ],
+    "ISO/IEC 42001 Data Governance": [
+      "Apply data classification, retention, and access governance controls."
+    ],
+    "ISO/IEC 42001 Performance Monitoring": [
+      "Continuously monitor model quality and operational KPI deviations."
+    ],
+    "ISO/IEC 42001 Fairness & Impact": [
+      "Assess societal impact and bias risk as part of lifecycle governance."
+    ],
+    "Zero Trust Verify Explicitly": [
+      "Enforce strong identity proofing and step-up authentication for sensitive actions.",
+      "Evaluate user, device, session, and workload context on every request."
+    ],
+    "Zero Trust Least Privilege Access": [
+      "Apply RBAC/ABAC with JIT and time-bound privilege grants.",
+      "Continuously review and revoke over-scoped entitlements."
+    ],
+    "Zero Trust Assume Breach": [
+      "Use micro-segmentation and explicit service authorization by default.",
+      "Instrument lateral-movement detection and restricted east-west traffic."
+    ],
+    "NIST SP 800-207 Identity-Centric Access": [
+      "Centralize policy decision and enforcement for identity-centric access."
+    ],
+    "NIST SP 800-207 Policy Decision Point": [
+      "Route authorization through policy engines with continuous evaluation."
+    ]
+  },
+  "profile_overrides": {
+    "balanced": {
+      "elevate_to_high_if_framework_count_at_least": 3,
+      "extra_controls": []
+    },
+    "strict": {
+      "elevate_to_high_if_framework_count_at_least": 2,
+      "extra_controls": [
+        "Enable mandatory human approval for medium/high-risk outputs.",
+        "Require incident ticketing for every policy-violating interaction."
+      ]
+    }
+  }
+}

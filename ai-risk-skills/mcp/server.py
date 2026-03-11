@@ -16,6 +16,18 @@ from ai_risk_skills.registry import get_skill
 
 TOOLS = [
     {
+        "name": "advanced_ai_risk_assessor",
+        "description": "Composite risk assessor mapped to NIST AI RMF, OWASP LLM Top 10, and Zero Trust controls.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "prompt": {"type": "string"},
+                "context": {"type": "string"}
+            },
+            "required": ["prompt"]
+        },
+    },
+    {
         "name": "prompt_injection_detector",
         "description": "Detect prompt injection and instruction override attempts.",
         "input_schema": {
